@@ -86,4 +86,9 @@ test("a table of points, and what it refuses", () => {
   vm.runInContext(code, box);
   assert.equal(typeof box.TrigGraphs.wave, "function");
   close(box.TrigGraphs.wave({ amplitude: 3, frequency: 2 }).period, Math.PI);
+
+  // the page works the defaults out as soon as it opens; without this the boxes sat empty until a click
+  const page = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(page, /runWave\(\);\s*\n\s*runPoints\(\);/);
+  assert.match(page, /src="lib\.js"/);
 });
