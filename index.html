@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Trig Graphs</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+.big{direction:rtl;text-align:center;background:#f0f7fb;border-radius:8px;padding:10px;margin-top:10px;font-size:1rem}
+.big .ltr{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Trig Graphs</h1>
+  <p>موجة على الشكل y = A sin(Bx + C) + D: السعة والدور والإزاحة وأعلى وأوطى نقطة وأين تقطع الصفر</p>
+</header>
+<main>
+
+<section>
+  <h2>1) خصائص الموجة</h2>
+  <div class="grid">
+    <div><label for="A">السعة A</label><input id="A" value="3"></div>
+    <div><label for="B">المعامل B</label><input id="B" value="2"></div>
+    <div><label for="C">المعامل C</label><input id="C" value="0"></div>
+    <div><label for="D">الإزاحة الرأسية D</label><input id="D" value="0"></div>
+    <div><label for="mode">وحدة الزاوية</label>
+      <select id="mode"><option value="rad">راديان</option><option value="deg">درجات</option></select>
+    </div>
+  </div>
+  <button onclick="runWave()">احسب</button>
+  <div id="waveout"></div>
+  <p class="hint">السعة = |A|، والدور = 2π/|B| (أو 360/|B| بالدرجات)، والإزاحة الأفقية = −C/B، وأعلى نقطة D + |A|.</p>
+</section>
+
+<section>
+  <h2>2) القيمة عند نقطة وأين تقطع الصفر</h2>
+  <div class="grid">
+    <div><label for="x2">قيمة x</label><input id="x2" value="1.5708"></div>
+    <div><label for="from2">من x</label><input id="from2" value="0"></div>
+    <div><label for="to2">إلى x</label><input id="to2" value="3.1416"></div>
+  </div>
+  <button onclick="runPoints()">احسب</button>
+  <div id="pointout"></div>
+  <p class="hint">الموجة بتقطع الصفر لما Bx + C = kπ، والجذور داخل المدى بس هي اللي بتتعرض.</p>
+</section>
+
+</main>
+<footer>Amer Karim — Trig Graphs. كل رقم على الصفحة من lib.js نفسه الذي تشتغل عليه الاختبارات.</footer>
+<script src="lib.js"></script>
+<script>
+function num(id){var v=document.getElementById(id).value.trim();if(v===''){throw new Error('الحقل فاضي');}return Number(v);}
+function val(id){return document.getElementById(id).value;}
+function f(x){
+  if(!isFinite(x)) return '—';
+  return String(Math.round(x*1e6)/1e6);
+}
+function row(k,v){return '<tr><td>'+k+'</td><td class="num">'+v+'</td></tr>';}
+function fail(id,e){document.getElementById(id).innerHTML='<p class="err">'+e.message+'</p>';}
+function opts(){
+  return {amplitude:num('A'),frequency:num('B'),phase:num('C'),vertical:num('D'),degrees:val('mode')==='deg'};
+}
+function runWave(){
+  try{
+    var w=TrigGraphs.wave(opts());
+    document.getElementById('waveout').innerHTML='<table>'+
+      row('السعة',f(w.amplitude))+
+      row('الدور',f(w.period))+
+      row('الإزاحة الأفقية',f(w.phaseShift))+
+      row('محور الموجة',f(w.midLine))+
+      row('أعلى نقطة',f(w.maximum))+
+      row('أوطى نقطة',f(w.minimum))+
+      row('معكوسة؟',w.reflected?'أيوه، لأن A سالبة':'لأ')+
+      '</table>'+
+      '<p class="big">السعة <span class="ltr">'+f(w.amplitude)+'</span> والدور <span class="ltr">'+f(w.period)+'</span></p>';
+  }catch(e){fail('waveout',e);}
+}
+function runPoints(){
+  try{
+    var o=opts();
+    var v=TrigGraphs.valueAt(o,num('x2'));
+    var z=TrigGraphs.zeros(o,num('from2'),num('to2'));
+    var html='<table>'+row('القيمة عند x',f(v.value))+row('الزاوية داخل الجيب',f(v.angle))+row('عدد جذور الصفر في المدى',String(z.length))+'</table>';
+    if(z.length){
+      html+='<table><tr><th>الجذر</th><th>x</th></tr>';
+      for(var i=0;i<z.length;i++) html+='<tr><td class="num">'+(i+1)+'</td><td class="num">'+f(z[i].x)+'</td></tr>';
+      html+='</table>';
+    }
+    document.getElementById('pointout').innerHTML=html;
+  }catch(e){fail('pointout',e);}
+}
+</script>
+</html>

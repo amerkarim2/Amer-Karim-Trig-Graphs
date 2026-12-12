@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-trig-graphs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trig graphs by Amer Karim: a wave written as y = A sin(Bx + C) + D read for its amplitude, period, phase shift, highest and lowest points, its value at a point and where it crosses zero",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
