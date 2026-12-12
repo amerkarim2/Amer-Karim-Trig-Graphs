@@ -91,4 +91,6 @@ test("a table of points, and what it refuses", () => {
   const page = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(page, /runWave\(\);\s*\n\s*runPoints\(\);/);
   assert.match(page, /src="lib\.js"/);
+  // a negative number in a right-to-left cell needs isolating, or it reads as "- 3"
+  assert.match(page, /td\.num\{[^}]*unicode-bidi:isolate/);
 });
